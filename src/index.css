@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  
+  --color-brand-lime: #E2FF00;
+  --color-brand-dark: #09090b; /* zinc-950 */
+  --color-brand-card: rgba(24, 24, 27, 0.5); /* zinc-900/50 */
+
+  @keyframes slow-zoom {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+  }
+
+  --animate-slow-zoom: slow-zoom 20s linear infinite alternate;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-dark text-zinc-100 font-sans antialiased;
+  }
+}
+
+.glass-header {
+  @apply backdrop-blur-md bg-zinc-900/80 border-b border-zinc-800/50;
+}
+
+.glass-card {
+  @apply bg-zinc-900/50 border border-zinc-800 hover:border-brand-lime transition-all duration-300;
+}
+
+.text-stroke-brand {
+  -webkit-text-stroke: 1.5px #E2FF00;
+  @apply text-transparent uppercase italic;
+}
+
+.heading-italic {
+  @apply font-black italic uppercase tracking-tighter;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
